@@ -1,0 +1,238 @@
+
+$primary-color: #FFEFE7;
+$secondary-color: #FFDAC6;
+$tertiary-color: #BABD8D;
+$primary-text-color: #7C6A0A;
+$quaternary-color: #FA9500;
+$font-stack: 'IBM Plex Sans' , sans-serif; 
+$paragraph-size: 1.5em;
+
+@mixin flexCenter ($direction,$content,$align) {
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $content;
+    align-items: $align;
+}
+
+@mixin buttonStyle {
+    button {
+        border-style: none;
+        background: none;
+    }
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    background-color: $primary-color;
+    font-family: $font-stack;
+}
+
+nav {
+    width: auto;
+    @include flexCenter(row,space-between,center);
+    color: $primary-text-color;
+    padding: 15px;
+    p {
+        font-size: $paragraph-size;
+        padding-left: 30px; 
+    }
+    .icons {
+            display: flex;
+            gap: 15px;
+        @include buttonStyle;
+    }
+} 
+
+article {
+    width: auto;
+    color: $primary-text-color;
+    padding-left: 45px;
+    padding-right: 45px;
+    @include flexCenter(row,space-between, center);
+    // display: flex;
+    // justify-content: space-between;
+    padding-top: 50px;
+    .impact-section {
+        @include flexCenter(column, space-evenly, flex-start);
+        // display: flex;
+        // flex-direction: column;
+        gap: 25px;
+    }
+    h1 {
+        font-size: 3.5em;
+        padding: 0px;
+        margin: 0px;
+    } 
+    p {
+        font-size: $paragraph-size;
+    }
+    @include buttonStyle;
+    button {
+        width: 12vw;
+        padding: 20px;
+        background: $quaternary-color;
+        border-radius: 35px;
+        color: white;
+        font-size: 1em;
+        &:hover {
+                transform: scale(1.1);
+                transition-duration: 0.3s;
+            }
+    }
+    img {
+        width: 50vh;
+        border-radius: 10px;
+    }
+}
+
+section {
+    width: auto;
+    height: auto;
+    padding: 60px;
+    
+    h2 {
+        color: $primary-text-color;
+        font-size: 2em;
+    }
+    .healthcare {
+        padding-bottom: 60px;
+        h2 {  
+            padding-bottom: 60px;
+            font-weight: 300;
+        }
+        .card-section {
+            width: auto;
+            height: auto;
+            @include flexCenter(row, space-evenly , center);
+            column-gap: 200px;
+            row-gap: 80px;
+            flex-wrap: wrap;
+        }
+        .product-card {
+            width: 15vw;
+            height: 67vh;
+            background-color: $secondary-color;
+            color: $primary-text-color;
+            padding: 20px;
+            border-radius: 8px;
+            .icon {
+                width: 100%;
+                display: flex;
+                justify-content: flex-end;
+                padding-bottom:12px;
+                svg {
+                    width: 28px;
+                    height: 28px;
+                }
+            }
+        }
+        .product-image {
+            width: 100%;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            img {
+                width: 14vw;
+                height: 40vh;
+                object-fit: cover;
+                border-radius: 6px;
+                }
+        }
+    }
+    .furniture {
+        @extend .healthcare;
+        .product-card {
+            background-color: $tertiary-color;
+            color: white;
+        }
+    }
+}
+
+.about-us {
+    padding-bottom: 60px;
+    h2 {
+        font-weight: bold;
+        padding-bottom: 60px;
+    }
+    .mission-section {
+        @include flexCenter(row, space-evenly, center);
+        color: #E86424;
+        font-weight: 600;
+        .earth {
+            width: 40vw;
+            display: flex;
+            gap: 40px;
+                img {
+                    object-fit: contain;
+                }
+                p {
+                text-align: center;
+                font-size: $paragraph-size;
+                }
+        }
+        .innovation {
+            @extend .earth;
+        }
+    }
+}
+
+.gallery {
+    h2 {
+        font-weight: 800;
+        padding-top: 60px;
+    }
+    .gallery-images {
+        @include flexCenter(row, space-evenly, center);
+        padding-top: 40px;
+        img {
+            border-radius: 30px;
+            width: 25vw;
+            height: 60vh;
+            object-fit: cover;
+            object-position: 5px 35%;
+            &:hover {
+                transform: scale(1.1);
+                transition-duration: 0.3s;
+            }
+        }
+    }
+}
+
+.location {
+    padding-top: 60px;
+    color: #E86424;
+    h2 {
+        color: #7C6A0A;
+    }
+    h3 {
+        font-size: 4vh;
+    }
+    .map {
+        @include flexCenter(row, center, center);
+        padding-top: 20px;
+        img {
+            border-radius: 20px;
+            width: 90vw;
+            height: 70vh;
+        }
+    }
+        p {
+        font-size: 3vh;
+        }
+}
+
+footer {
+    font-size: 1.5vw;
+    width: 100%;
+    height: auto;
+    background-color: $quaternary-color;
+    color: white;
+    padding: 40px;
+    .social-media {
+        @include flexCenter(row, center, center);
+        gap: 40px;
+        padding-top: 40px;
+    }
+}

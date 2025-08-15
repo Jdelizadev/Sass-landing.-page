@@ -1,0 +1,3 @@
+ sass --watch sass/index.scss:css/index.css
+ sass sass/index.scss css/index.css
+  npm i -D sass
